@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AlertLab.Api/AlertLab.Api.csproj" />
+  <Project Path="AlertLab.Tests/AlertLab.Tests.csproj" />
+</Solution>
