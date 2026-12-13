@@ -1,0 +1,52 @@
+name: Конвеєр CI
+on: [push, pull_request]
+
+jobs:
+  build-job:
+    name: build-job (збірка)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Отримати код
+        uses: actions/checkout@v7
+      - name: Встановити .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Зібрати застосунок
+        run: dotnet publish AlertLab.Api/AlertLab.Api.csproj -c Release -o out
+      - name: Зберегти артефакт
+        uses: actions/upload-artifact@v7
+        with:
+          name: alertlab-app
+          path: out/
+
+  test-job:
+    name: test-job (тестування)
+    needs: build-job
+    runs-on: ubuntu-latest
+    steps:
+      - name: Отримати код
+        uses: actions/checkout@v7
+      - name: Встановити .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Запустити тести
+        run: dotnet test AlertLab.slnx -c Release
+      - name: Перевірити конфігурацію Docker Compose
+        run: cp .env.example .env && docker compose config -q
+
+  deploy-job:
+    name: deploy-job (розгортання)
+    needs: test-job
+    runs-on: ubuntu-latest
+    steps:
+      - name: Завантажити артефакт
+        uses: actions/download-artifact@v8
+        with:
+          name: alertlab-app
+          path: out/
+      - name: Переглянути файли збірки
+        run: ls -l out
+      - name: Розгорнути (навчальна імітація)
+        run: echo "Розгортання виконано"
