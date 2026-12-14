@@ -1,6 +1,6 @@
 # AlertLab
 
-Учебный API: принимает сообщения об ошибках и хранит их в PostgreSQL.
+Навчальний API: приймає повідомлення про помилки та зберігає їх у PostgreSQL.
 
 ## Запуск
 
@@ -12,11 +12,11 @@ curl http://localhost:8085/health
 
 ## API
 
-- `GET /health` — проверка, что сервис работает
-- `GET /alerts` — последние 50 сообщений
+- `GET /health` — перевірка, що сервіс працює
+- `GET /alerts` — останні 50 повідомлень
 - `POST /alerts` — `{"level": "error", "message": "текст"}` (level: info, warning, error)
 
-## Тесты
+## Тести
 
 ```bash
 dotnet test
